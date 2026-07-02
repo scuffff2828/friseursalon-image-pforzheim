@@ -20,3 +20,6 @@ npm-debug.log*
 
 # netlify
 .netlify/
+
+# design hook cache
+.impeccable/
