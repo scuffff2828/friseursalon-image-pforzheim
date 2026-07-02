@@ -1,0 +1,124 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Friseursalon Image · Herrenfriseur & Barbier in Pforzheim',
+  description = 'Friseursalon Image von Gökkan Baskas in der Christophallee 4, Pforzheim. Herrenhaarschnitt, Bartstyling, Hautpflege und Maniküre. Mo–Sa 10–20 Uhr, ohne Termin.',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HairSalon',
+  name: 'Friseursalon Image – Inh. Gökkan Baskas',
+  image: `${Astro.site}images/hero-barber.jpg`,
+  '@id': canonical,
+  url: canonical,
+  telephone: '+4972319384821',
+  priceRange: '€€',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Christophallee 4',
+    postalCode: '75177',
+    addressLocality: 'Pforzheim',
+    addressRegion: 'Baden-Württemberg',
+    addressCountry: 'DE',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 48.8954623,
+    longitude: 8.7069508,
+  },
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '5.0',
+    bestRating: '5',
+    reviewCount: '30',
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+      ],
+      opens: '10:00',
+      closes: '20:00',
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0b0a08" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${Astro.site}images/hero-barber.jpg`} />
+    <meta property="og:site_name" content="Friseursalon Image" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <set:html
+      set:html={`<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`}
+    />
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      // Scroll-reveal — respects prefers-reduced-motion via CSS fallback.
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const els = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                (entry.target as HTMLElement).style.transitionDelay =
+                  (entry.target as HTMLElement).dataset.delay ?? '0ms';
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+        );
+        els.forEach((el) => io.observe(el));
+      }
+
+      // Header background on scroll.
+      const header = document.getElementById('site-header');
+      if (header) {
+        const onScroll = () =>
+          header.classList.toggle('scrolled', window.scrollY > 24);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+    </script>
+  </body>
+</html>

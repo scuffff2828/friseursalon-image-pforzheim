@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+@import '@fontsource/oswald/400.css';
+@import '@fontsource/oswald/500.css';
+@import '@fontsource/oswald/600.css';
+@import '@fontsource/oswald/700.css';
+@import '@fontsource-variable/manrope';
+
+/* ---------------------------------------------------------------
+   Friseursalon Image — Design tokens
+   Aesthetic: modern upscale barbershop. Warm near-black + one gold
+   accent. Locked palette, one accent, one radius scale.
+--------------------------------------------------------------- */
+@theme {
+  --font-display: 'Oswald', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* warm near-black neutrals */
+  --color-ink-950: #0b0a08;
+  --color-ink-900: #14120e;
+  --color-ink-800: #1d1a14;
+  --color-ink-700: #2a251d;
+  --color-ink-600: #3a3327;
+  --color-ink-400: #8a8172;
+  --color-ink-300: #b3ab9c;
+  --color-ink-200: #d8d2c6;
+
+  /* single gold accent */
+  --color-gold-300: #e7cd8f;
+  --color-gold-400: #d8b662;
+  --color-gold-500: #c79b3b;
+  --color-gold-600: #a97e26;
+
+  --color-cream: #f5f1e8;
+
+  --radius-base: 2px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background-color: var(--color-ink-950);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+  }
+  ::selection {
+    background: var(--color-gold-500);
+    color: var(--color-ink-950);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Scroll-reveal (IntersectionObserver toggles .is-visible) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* thin barber-pole hairline used as section marker */
+.hairline-gold {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-gold-500),
+    transparent
+  );
+}

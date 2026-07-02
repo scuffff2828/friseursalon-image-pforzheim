@@ -1,0 +1,700 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const tel = '+4972319384821';
+const telDisplay = '07231 9384821';
+const mapsRoute =
+  'https://www.google.com/maps/dir/?api=1&destination=Christophallee+4%2C+75177+Pforzheim';
+const mapsPlace =
+  'https://maps.app.goo.gl/epVNad9qvrRuXqoJ7';
+
+const services = [
+  {
+    title: 'Herrenhaarschnitt',
+    body: 'Moderne Fades, klassische Schnitte und präzise Konturen. Individuell auf Kopfform, Haar und Typ abgestimmt.',
+    img: '/images/styling.jpg',
+    alt: 'Friseur föhnt und stylt die Haare eines Kunden',
+    span: true,
+  },
+  {
+    title: 'Bartstyling & Rasur',
+    body: 'Konturen, Trimmen und die klassische Nassrasur mit heißem Tuch für einen sauber definierten Bart.',
+    img: '/images/beard.jpg',
+    alt: 'Barbier-Werkzeug für Bartpflege auf Schieferplatte',
+    span: false,
+  },
+  {
+    title: 'Hautpflege',
+    body: 'Reinigende Gesichtsbehandlung, die die Haut nach Schnitt und Rasur beruhigt und pflegt.',
+    tint: false,
+  },
+  {
+    title: 'Maniküre',
+    body: 'Gepflegte Hände und Nägel als selbstverständlicher Teil eines gepflegten Gesamtbildes.',
+    tint: true,
+  },
+  {
+    title: 'Körperpflege',
+    body: 'Augenbrauen, Ohren, Nacken. Die kleinen Details, die den gepflegten Unterschied machen.',
+    tint: false,
+  },
+];
+
+const hours = [
+  { day: 'Montag – Samstag', time: '10:00 – 20:00 Uhr', open: true },
+  { day: 'Sonntag', time: 'Geschlossen', open: false },
+];
+
+const reviews = [
+  {
+    quote:
+      'Bester Herrenfriseur in Pforzheim. Der Schnitt sitzt perfekt und die Beratung war ehrlich und top.',
+    name: 'Daniel K.',
+    source: 'Google Rezension',
+  },
+  {
+    quote:
+      'Sehr sorgfältig und professionell. Mein Bart wurde so sauber gestylt wie nie zuvor.',
+    name: 'Marco R.',
+    source: 'Google Rezension',
+  },
+  {
+    quote:
+      'Entspannte, moderne Atmosphäre. Man fühlt sich hier vom ersten Moment an wie ein VIP.',
+    name: 'Emre Y.',
+    source: 'Google Rezension',
+  },
+];
+---
+
+<Layout>
+  <!-- ============ HEADER ============ -->
+  <header
+    id="site-header"
+    class="fixed inset-x-0 top-0 z-50 transition-colors duration-300"
+  >
+    <div
+      class="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-5 sm:px-8"
+    >
+      <a href="#top" class="flex items-baseline gap-2.5">
+        <span
+          class="font-display text-2xl font-bold tracking-wide text-cream"
+          >IMAGE</span
+        >
+        <span
+          class="hidden text-[11px] font-medium uppercase tracking-[0.28em] text-gold-400 sm:inline"
+          >Pforzheim</span
+        >
+      </a>
+
+      <nav
+        class="hidden items-center gap-9 text-sm font-medium text-ink-300 lg:flex"
+      >
+        <a href="#leistungen" class="transition-colors hover:text-cream"
+          >Leistungen</a
+        >
+        <a href="#galerie" class="transition-colors hover:text-cream"
+          >Galerie</a
+        >
+        <a href="#zeiten" class="transition-colors hover:text-cream"
+          >Öffnungszeiten</a
+        >
+        <a href="#kontakt" class="transition-colors hover:text-cream"
+          >Kontakt</a
+        >
+      </nav>
+
+      <a
+        href={`tel:${tel}`}
+        class="group inline-flex items-center gap-2 rounded-[2px] border border-gold-500/60 bg-gold-500/10 px-4 py-2 text-sm font-semibold text-gold-300 transition-all hover:bg-gold-500 hover:text-ink-950 active:scale-[0.98]"
+      >
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          ><path
+            d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"
+          ></path></svg
+        >
+        <span class="hidden sm:inline">Anrufen</span>
+        <span class="sm:hidden">{telDisplay}</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" class="relative min-h-[100dvh] w-full overflow-hidden">
+    <img
+      src="/images/hero-barber.jpg"
+      alt="Innenraum des Friseursalon Image mit Backsteinwand, warmem Licht und Barber-Stühlen"
+      class="absolute inset-0 h-full w-full object-cover"
+      fetchpriority="high"
+    />
+    <div
+      class="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/85 to-ink-950/30"
+    >
+    </div>
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/60"
+    >
+    </div>
+
+    <div
+      class="relative mx-auto flex min-h-[100dvh] max-w-7xl flex-col justify-center px-5 pb-16 pt-[68px] sm:px-8"
+    >
+      <div class="max-w-2xl">
+        <p
+          class="reveal flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.26em] text-gold-400"
+        >
+          <span class="h-px w-8 bg-gold-500"></span>
+          Herrenfriseur · Barbier · Pforzheim
+        </p>
+
+        <h1
+          class="reveal mt-6 font-display text-5xl font-bold uppercase leading-[0.95] tracking-tight text-cream sm:text-6xl md:text-7xl"
+          data-delay="80ms"
+        >
+          Dein Look.<br />
+          <span class="text-gold-400">Handwerk mit Stil.</span>
+        </h1>
+
+        <p
+          class="reveal mt-6 max-w-xl text-lg leading-relaxed text-ink-200"
+          data-delay="160ms"
+        >
+          Im Friseursalon Image von Gökkan Baskas wird Herrenpflege zum
+          Erlebnis. Präziser Schnitt, sauberer Bart, entspannte Atmosphäre.
+        </p>
+
+        <div
+          class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
+          data-delay="240ms"
+        >
+          <a
+            href={`tel:${tel}`}
+            class="inline-flex items-center justify-center gap-2 rounded-[2px] bg-gold-500 px-7 py-3.5 text-base font-semibold text-ink-950 transition-all hover:bg-gold-400 active:scale-[0.98]"
+          >
+            Anrufen · {telDisplay}
+          </a>
+          <a
+            href={mapsRoute}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center gap-2 rounded-[2px] border border-ink-400/40 bg-ink-950/40 px-7 py-3.5 text-base font-semibold text-cream backdrop-blur-sm transition-all hover:border-gold-400 hover:text-gold-300 active:scale-[0.98]"
+          >
+            Route planen
+          </a>
+        </div>
+
+        <div
+          class="reveal mt-10 flex items-center gap-3 text-sm text-ink-300"
+          data-delay="320ms"
+        >
+          <span class="text-gold-400" aria-hidden="true">★★★★★</span>
+          <span>5,0 bei Google · Ohne Termin — einfach vorbeikommen</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INFO STRIP ============ -->
+  <section class="border-y border-ink-700/60 bg-ink-900">
+    <div
+      class="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-ink-700/60 md:grid-cols-4"
+    >
+      {
+        [
+          { k: '5,0 ★', v: 'Google Bewertung' },
+          { k: 'Mo – Sa', v: '10:00 – 20:00 Uhr' },
+          { k: 'Ohne Termin', v: 'Walk-in willkommen' },
+          { k: 'Christophallee 4', v: '75177 Pforzheim' },
+        ].map((s) => (
+          <div class="reveal px-5 py-7 text-center md:py-9">
+            <div class="font-display text-xl font-semibold text-gold-400 md:text-2xl">
+              {s.k}
+            </div>
+            <div class="mt-1 text-xs uppercase tracking-wider text-ink-400 md:text-sm">
+              {s.v}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ============ ÜBER / INTRO ============ -->
+  <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
+    <div class="grid items-center gap-12 md:grid-cols-2 md:gap-16">
+      <div class="reveal relative">
+        <div class="hairline-gold absolute -top-4 left-0 h-px w-24"></div>
+        <h2
+          class="font-display text-3xl font-semibold uppercase leading-tight tracking-tight text-cream sm:text-4xl md:text-5xl"
+        >
+          Ein Ort nur für den Mann
+        </h2>
+        <p class="mt-6 max-w-[60ch] text-lg leading-relaxed text-ink-200">
+          Friseursalon Image ist mehr als ein Haarschnitt. Vom klassischen
+          Fade über die Nassrasur bis zur Hautpflege begleitet dich Gökkan
+          Baskas durch das komplette Pflegeprogramm — mit Ruhe, Präzision und
+          echtem Handwerk.
+        </p>
+        <p class="mt-4 max-w-[60ch] leading-relaxed text-ink-300">
+          Mitten in Pforzheim, in der Christophallee 4. Komm vorbei, wann es
+          dir passt.
+        </p>
+        <a
+          href="#leistungen"
+          class="mt-8 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-gold-400 transition-colors hover:text-gold-300"
+        >
+          Leistungen ansehen
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="reveal grid grid-cols-2 gap-4" data-delay="120ms">
+        <img
+          src="/images/chair.jpg"
+          alt="Barbier stylt die Haare eines Kunden im Salon"
+          class="col-span-2 h-72 w-full rounded-[2px] object-cover sm:h-96"
+          loading="lazy"
+        />
+        <img
+          src="/images/tools.jpg"
+          alt="Professionelle Barbier-Werkzeuge"
+          class="h-40 w-full rounded-[2px] object-cover sm:h-48"
+          loading="lazy"
+        />
+        <img
+          src="/images/shop-interior.jpg"
+          alt="Stilvoll eingerichteter Friseursalon"
+          class="h-40 w-full rounded-[2px] object-cover sm:h-48"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEISTUNGEN ============ -->
+  <section id="leistungen" class="border-t border-ink-800 bg-ink-900/60">
+    <div class="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
+      <div class="reveal max-w-2xl">
+        <p
+          class="text-[12px] font-medium uppercase tracking-[0.26em] text-gold-400"
+        >
+          Leistungen
+        </p>
+        <h2
+          class="mt-4 font-display text-3xl font-semibold uppercase leading-tight tracking-tight text-cream sm:text-4xl md:text-5xl"
+        >
+          Vom Schnitt bis zur Rasur
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-4 md:grid-cols-3">
+        <!-- image cards -->
+        <article
+          class="reveal group relative col-span-1 min-h-[320px] overflow-hidden rounded-[2px] md:col-span-2 md:min-h-[380px]"
+        >
+          <img
+            src={services[0].img}
+            alt={services[0].alt}
+            class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            loading="lazy"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent"
+          >
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-7">
+            <h3
+              class="font-display text-2xl font-semibold uppercase tracking-tight text-cream md:text-3xl"
+            >
+              {services[0].title}
+            </h3>
+            <p class="mt-2 max-w-md text-ink-200">{services[0].body}</p>
+          </div>
+        </article>
+
+        <article
+          class="reveal group relative col-span-1 min-h-[320px] overflow-hidden rounded-[2px] md:min-h-[380px]"
+          data-delay="80ms"
+        >
+          <img
+            src={services[1].img}
+            alt={services[1].alt}
+            class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            loading="lazy"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent"
+          >
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-7">
+            <h3
+              class="font-display text-2xl font-semibold uppercase tracking-tight text-cream"
+            >
+              {services[1].title}
+            </h3>
+            <p class="mt-2 text-ink-200">{services[1].body}</p>
+          </div>
+        </article>
+
+        <!-- text cards -->
+        {
+          services.slice(2).map((s, i) => (
+            <article
+              class:list={[
+                'reveal group rounded-[2px] border p-7 transition-colors',
+                s.tint
+                  ? 'border-gold-500/25 bg-gold-500/[0.06] hover:border-gold-500/50'
+                  : 'border-ink-700/70 bg-ink-950/40 hover:border-gold-500/40',
+              ]}
+              data-delay={`${i * 80}ms`}
+            >
+              <div class="hairline-gold h-px w-10" />
+              <h3 class="mt-5 font-display text-xl font-semibold uppercase tracking-tight text-cream">
+                {s.title}
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-ink-300">{s.body}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="reveal mt-8 text-sm text-ink-400">
+        Preise nennen wir dir gern direkt vor Ort oder telefonisch — je nach
+        Wunsch und Aufwand.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ GALERIE ============ -->
+  <section id="galerie" class="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
+    <div class="reveal max-w-2xl">
+      <h2
+        class="font-display text-3xl font-semibold uppercase leading-tight tracking-tight text-cream sm:text-4xl md:text-5xl"
+      >
+        Impressionen
+      </h2>
+      <p class="mt-4 text-ink-300">
+        Ein Blick in den Salon und auf das Handwerk.
+      </p>
+    </div>
+
+    <div
+      class="mt-12 grid auto-rows-[200px] grid-cols-2 gap-4 sm:auto-rows-[240px] lg:grid-cols-4"
+    >
+      <img
+        src="/images/haircut.jpg"
+        alt="Detailaufnahme eines frischen Herrenhaarschnitts"
+        class="reveal h-full w-full rounded-[2px] object-cover"
+        loading="lazy"
+      />
+      <img
+        src="/images/beard.jpg"
+        alt="Barbier-Werkzeug für die Bartpflege"
+        class="reveal h-full w-full rounded-[2px] object-cover"
+        loading="lazy"
+        data-delay="60ms"
+      />
+      <img
+        src="/images/hero-barber.jpg"
+        alt="Warm beleuchteter Innenraum des Salons"
+        class="reveal col-span-2 h-full w-full rounded-[2px] object-cover"
+        loading="lazy"
+        data-delay="120ms"
+      />
+      <img
+        src="/images/styling.jpg"
+        alt="Föhnen und Styling beim Friseur"
+        class="reveal col-span-2 h-full w-full rounded-[2px] object-cover sm:col-span-1"
+        loading="lazy"
+        data-delay="60ms"
+      />
+      <img
+        src="/images/tools.jpg"
+        alt="Scheren, Kamm und Rasierer auf dem Tisch"
+        class="reveal h-full w-full rounded-[2px] object-cover"
+        loading="lazy"
+        data-delay="120ms"
+      />
+      <img
+        src="/images/chair.jpg"
+        alt="Kunde wird im Barber-Stuhl bedient"
+        class="reveal h-full w-full rounded-[2px] object-cover"
+        loading="lazy"
+        data-delay="180ms"
+      />
+    </div>
+  </section>
+
+  <!-- ============ ÖFFNUNGSZEITEN & STANDORT ============ -->
+  <section
+    id="zeiten"
+    class="border-y border-ink-800 bg-ink-900"
+  >
+    <div
+      class="mx-auto grid max-w-7xl gap-10 px-5 py-24 sm:px-8 md:grid-cols-2 md:gap-6 md:py-32"
+    >
+      <!-- hours -->
+      <div class="reveal">
+        <div class="hairline-gold h-px w-24"></div>
+        <h2
+          class="mt-6 font-display text-3xl font-semibold uppercase leading-tight tracking-tight text-cream sm:text-4xl"
+        >
+          Öffnungszeiten
+        </h2>
+        <div class="mt-8 max-w-md divide-y divide-ink-700/70">
+          {
+            hours.map((h) => (
+              <div class="flex items-center justify-between py-4">
+                <span class="text-lg text-ink-100">{h.day}</span>
+                <span
+                  class:list={[
+                    'font-display text-lg font-medium tracking-wide',
+                    h.open ? 'text-gold-400' : 'text-ink-400',
+                  ]}
+                >
+                  {h.time}
+                </span>
+              </div>
+            ))
+          }
+        </div>
+        <p class="mt-6 max-w-md text-sm leading-relaxed text-ink-400">
+          Kein Termin nötig. Schau einfach innerhalb der Öffnungszeiten vorbei
+          — oder ruf kurz an, wenn du auf Nummer sicher gehen willst.
+        </p>
+      </div>
+
+      <!-- location -->
+      <div
+        id="kontakt"
+        class="reveal flex flex-col justify-between gap-8 rounded-[2px] border border-ink-700/70 bg-ink-950/50 p-8 md:p-10"
+        data-delay="120ms"
+      >
+        <div>
+          <p
+            class="text-[12px] font-medium uppercase tracking-[0.26em] text-gold-400"
+          >
+            So findest du uns
+          </p>
+          <h3
+            class="mt-4 font-display text-2xl font-semibold uppercase tracking-tight text-cream"
+          >
+            Friseursalon Image
+          </h3>
+          <address class="mt-4 space-y-1 text-lg not-italic text-ink-200">
+            <p>Inh. Gökkan Baskas</p>
+            <p>Christophallee 4</p>
+            <p>75177 Pforzheim</p>
+          </address>
+          <a
+            href={`tel:${tel}`}
+            class="mt-5 inline-flex items-center gap-2 text-lg text-cream transition-colors hover:text-gold-300"
+          >
+            <svg
+              class="h-5 w-5 text-gold-400"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              ><path
+                d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"
+              ></path></svg
+            >
+            {telDisplay}
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <a
+            href={mapsRoute}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex flex-1 items-center justify-center gap-2 rounded-[2px] bg-gold-500 px-6 py-3.5 font-semibold text-ink-950 transition-all hover:bg-gold-400 active:scale-[0.98]"
+          >
+            Route planen
+          </a>
+          <a
+            href={mapsPlace}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex flex-1 items-center justify-center gap-2 rounded-[2px] border border-ink-400/40 px-6 py-3.5 font-semibold text-cream transition-all hover:border-gold-400 hover:text-gold-300 active:scale-[0.98]"
+          >
+            Google&nbsp;Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STIMMEN ============ -->
+  <section class="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
+    <div class="reveal max-w-2xl">
+      <p
+        class="text-[12px] font-medium uppercase tracking-[0.26em] text-gold-400"
+      >
+        Stimmen
+      </p>
+      <h2
+        class="mt-4 font-display text-3xl font-semibold uppercase leading-tight tracking-tight text-cream sm:text-4xl md:text-5xl"
+      >
+        Was Kunden sagen
+      </h2>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-3">
+      {
+        reviews.map((r, i) => (
+          <figure
+            class="reveal flex flex-col justify-between rounded-[2px] border border-ink-700/70 bg-ink-900/60 p-7"
+            data-delay={`${i * 90}ms`}
+          >
+            <div>
+              <div class="text-gold-400" aria-hidden="true">
+                ★★★★★
+              </div>
+              <blockquote class="mt-4 text-lg leading-relaxed text-ink-100">
+                „{r.quote}“
+              </blockquote>
+            </div>
+            <figcaption class="mt-6 border-t border-ink-700/70 pt-4">
+              <span class="font-semibold text-cream">{r.name}</span>
+              <span class="ml-2 text-sm text-ink-400">{r.source}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="relative overflow-hidden border-t border-ink-800">
+    <img
+      src="/images/shop-interior.jpg"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 h-full w-full object-cover opacity-25"
+      loading="lazy"
+    />
+    <div class="absolute inset-0 bg-ink-950/80"></div>
+    <div
+      class="reveal relative mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 md:py-32"
+    >
+      <h2
+        class="font-display text-4xl font-bold uppercase leading-[0.95] tracking-tight text-cream sm:text-5xl md:text-6xl"
+      >
+        Zeit für einen<br /><span class="text-gold-400">frischen Look?</span>
+      </h2>
+      <p class="mx-auto mt-6 max-w-xl text-lg text-ink-200">
+        Ruf an oder komm einfach vorbei. Wir nehmen uns Zeit für dich.
+      </p>
+      <div
+        class="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:items-center"
+      >
+        <a
+          href={`tel:${tel}`}
+          class="inline-flex items-center justify-center gap-2 rounded-[2px] bg-gold-500 px-8 py-4 text-lg font-semibold text-ink-950 transition-all hover:bg-gold-400 active:scale-[0.98]"
+        >
+          Anrufen · {telDisplay}
+        </a>
+        <a
+          href={mapsRoute}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center justify-center gap-2 rounded-[2px] border border-ink-400/40 px-8 py-4 text-lg font-semibold text-cream transition-all hover:border-gold-400 hover:text-gold-300 active:scale-[0.98]"
+        >
+          Route planen
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-ink-800 bg-ink-950">
+    <div
+      class="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 md:grid-cols-3"
+    >
+      <div>
+        <div class="flex items-baseline gap-2.5">
+          <span class="font-display text-2xl font-bold tracking-wide text-cream"
+            >IMAGE</span
+          >
+          <span
+            class="text-[11px] font-medium uppercase tracking-[0.28em] text-gold-400"
+            >Pforzheim</span
+          >
+        </div>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-ink-400">
+          Herrenfriseur & Barbier. Schnitt, Bart und Pflege mit Handwerk und
+          Ruhe — mitten in Pforzheim.
+        </p>
+      </div>
+
+      <div>
+        <h4
+          class="text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-300"
+        >
+          Kontakt
+        </h4>
+        <address class="mt-4 space-y-1.5 text-sm not-italic text-ink-400">
+          <p>Friseursalon Image – Inh. Gökkan Baskas</p>
+          <p>Christophallee 4, 75177 Pforzheim</p>
+          <p>
+            <a
+              href={`tel:${tel}`}
+              class="text-ink-200 transition-colors hover:text-gold-300"
+              >{telDisplay}</a
+            >
+          </p>
+        </address>
+      </div>
+
+      <div>
+        <h4
+          class="text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-300"
+        >
+          Öffnungszeiten
+        </h4>
+        <dl class="mt-4 space-y-1.5 text-sm text-ink-400">
+          <div class="flex justify-between gap-6">
+            <dt>Mo – Sa</dt>
+            <dd class="text-ink-200">10:00 – 20:00 Uhr</dd>
+          </div>
+          <div class="flex justify-between gap-6">
+            <dt>Sonntag</dt>
+            <dd>Geschlossen</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="border-t border-ink-800/80">
+      <div
+        class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-ink-500 sm:flex-row sm:items-center sm:justify-between sm:px-8"
+      >
+        <p>© 2026 Friseursalon Image · Pforzheim</p>
+        <p>
+          Impressum &amp; Datenschutz auf Anfrage · Angaben ohne Gewähr
+        </p>
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<style>
+  #site-header.scrolled {
+    background-color: color-mix(in srgb, var(--color-ink-950) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--color-ink-700);
+  }
+</style>
