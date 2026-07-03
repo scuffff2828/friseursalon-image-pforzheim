@@ -3,6 +3,19 @@
 Die Website ist live, aber vor einer echten Weiterempfehlung an den Kunden
 sollten diese Punkte noch geklärt werden:
 
+## Terminsystem & Admin (NEU – funktioniert live)
+- **Buchung**: Startseite → „Termin buchen" (3-Schritt-Assistent). Bestätigung
+  per E-Mail an den Kunden, Benachrichtigung an den Chef
+  (Seyyidsahin2828@gmail.com). E-Mails getestet ✅ (Resend, Absender
+  `termin@lamagia.numaradesign.com`).
+- **Admin-Panel**: `/admin` · Login **Admin123** / Passwort **123Admin**.
+  Termine sehen, „Erledigt", „Absagen" (Kunde bekommt Absage-Mail), „Löschen".
+- **Konfig/Secrets** liegen im privaten Netlify-Blobs-Store (nicht im Repo),
+  gesetzt über `POST /api/admin-config`. Zum Ändern (z. B. neuer Resend-Key,
+  neues Passwort) denselben Endpoint mit `{user,pass,config:{…}}` aufrufen.
+- Hinweis: Manuelle Netlify-CLI-Deploys injizieren KEINE Site-Env-Vars in die
+  Functions – deshalb der Blobs-Config-Weg. Bei Bedarf später Git-CD einrichten.
+
 ## Pflicht (rechtlich)
 - [ ] **Impressum** ergänzen (§5 DDG): vollständiger Name, Anschrift,
       Telefon, ggf. USt-IdNr., Verantwortlicher. Aktuell steht im Footer nur
