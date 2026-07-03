@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SERVICES } from '../data/booking.mjs';
 
 const tel = '+4972319384821';
 const telDisplay = '07231 9384821';
@@ -99,14 +100,14 @@ const reviews = [
         <a href="#zeiten" class="transition-colors hover:text-cream"
           >Öffnungszeiten</a
         >
-        <a href="#kontakt" class="transition-colors hover:text-cream"
-          >Kontakt</a
+        <a href={`tel:${tel}`} class="transition-colors hover:text-cream"
+          >Anrufen</a
         >
       </nav>
 
       <a
-        href={`tel:${tel}`}
-        class="group inline-flex items-center gap-2 rounded-[2px] border border-gold-500/60 bg-gold-500/10 px-4 py-2 text-sm font-semibold text-gold-300 transition-all hover:bg-gold-500 hover:text-ink-950 active:scale-[0.98]"
+        href="#termin"
+        class="group inline-flex items-center gap-2 rounded-[2px] bg-gold-500 px-5 py-2.5 text-sm font-semibold text-ink-950 transition-all hover:bg-gold-400 active:scale-[0.98]"
       >
         <svg
           class="h-4 w-4"
@@ -117,12 +118,10 @@ const reviews = [
           stroke-linecap="round"
           stroke-linejoin="round"
           aria-hidden="true"
-          ><path
-            d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"
-          ></path></svg
+          ><rect x="3" y="4.5" width="18" height="16" rx="2"></rect><path
+            d="M3 9h18M8 2.5v4M16 2.5v4"></path></svg
         >
-        <span class="hidden sm:inline">Anrufen</span>
-        <span class="sm:hidden">{telDisplay}</span>
+        Termin buchen
       </a>
     </div>
   </header>
@@ -176,18 +175,16 @@ const reviews = [
           data-delay="240ms"
         >
           <a
-            href={`tel:${tel}`}
+            href="#termin"
             class="inline-flex items-center justify-center gap-2 rounded-[2px] bg-gold-500 px-7 py-3.5 text-base font-semibold text-ink-950 transition-all hover:bg-gold-400 active:scale-[0.98]"
           >
-            Anrufen · {telDisplay}
+            Termin buchen
           </a>
           <a
-            href={mapsRoute}
-            target="_blank"
-            rel="noopener"
+            href={`tel:${tel}`}
             class="inline-flex items-center justify-center gap-2 rounded-[2px] border border-ink-400/40 bg-ink-950/40 px-7 py-3.5 text-base font-semibold text-cream backdrop-blur-sm transition-all hover:border-gold-400 hover:text-gold-300 active:scale-[0.98]"
           >
-            Route planen
+            Anrufen · {telDisplay}
           </a>
         </div>
 
@@ -370,6 +367,216 @@ const reviews = [
         Preise nennen wir dir gern direkt vor Ort oder telefonisch — je nach
         Wunsch und Aufwand.
       </p>
+    </div>
+  </section>
+
+  <!-- ============ TERMIN BUCHEN ============ -->
+  <section id="termin" class="border-t border-ink-800 bg-ink-950">
+    <div class="mx-auto max-w-3xl px-5 py-24 sm:px-8 md:py-32">
+      <div class="reveal mb-10 text-center">
+        <p
+          class="text-[12px] font-medium uppercase tracking-[0.26em] text-gold-400"
+        >
+          Termin buchen
+        </p>
+        <h2
+          class="mt-4 font-display text-3xl font-semibold uppercase leading-tight tracking-tight text-cream sm:text-4xl md:text-5xl"
+        >
+          In 3 Schritten reserviert
+        </h2>
+        <p class="mx-auto mt-4 max-w-md text-ink-300">
+          Wähle deine Leistung, einen freien Zeitpunkt und fertig. Bestätigung
+          kommt direkt per E-Mail.
+        </p>
+      </div>
+
+      <div
+        id="booking"
+        class="reveal overflow-hidden rounded-[3px] border border-ink-700/70 bg-ink-900"
+      >
+        <!-- Schritt-Anzeige -->
+        <div
+          class="flex items-center gap-2 border-b border-ink-700/70 px-6 py-4 text-xs font-medium uppercase tracking-wider"
+        >
+          <span data-dot="1" class="bk-dot bk-dot-active">1 · Leistung</span>
+          <span class="text-ink-600">›</span>
+          <span data-dot="2" class="bk-dot">2 · Zeit</span>
+          <span class="text-ink-600">›</span>
+          <span data-dot="3" class="bk-dot">3 · Daten</span>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <!-- Fehlermeldung -->
+          <p
+            data-bk-error
+            class="mb-5 hidden rounded-[2px] border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+          >
+          </p>
+
+          <!-- Schritt 1: Leistung -->
+          <div data-step="1" class="bk-step">
+            <div class="grid gap-3 sm:grid-cols-2">
+              {
+                SERVICES.map((s) => (
+                  <button
+                    type="button"
+                    class="bk-service group flex items-center justify-between gap-3 rounded-[2px] border border-ink-700 bg-ink-950/40 px-5 py-4 text-left transition-all hover:border-gold-500/60"
+                    data-service={s.id}
+                    data-name={s.name}
+                    data-duration={s.durationMin}
+                  >
+                    <span>
+                      <span class="block font-display text-lg font-semibold uppercase tracking-tight text-cream">
+                        {s.name}
+                      </span>
+                      <span class="mt-0.5 block text-sm text-ink-400">
+                        {s.desc}
+                      </span>
+                    </span>
+                    <span class="shrink-0 text-sm font-medium text-gold-400">
+                      {s.durationMin} Min
+                    </span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <!-- Schritt 2: Datum & Zeit -->
+          <div data-step="2" class="bk-step hidden">
+            <label
+              class="mb-2 block text-sm font-medium text-ink-300"
+              for="bk-date">Datum wählen</label
+            >
+            <input
+              type="date"
+              id="bk-date"
+              class="w-full rounded-[2px] border border-ink-700 bg-ink-950 px-4 py-3 text-cream outline-none transition-colors focus:border-gold-500 [color-scheme:dark]"
+            />
+
+            <div class="mt-6">
+              <p class="mb-3 text-sm font-medium text-ink-300">
+                Freie Uhrzeiten
+              </p>
+              <div data-bk-slots class="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                <p class="col-span-full text-sm text-ink-500">
+                  Bitte zuerst ein Datum wählen.
+                </p>
+              </div>
+            </div>
+
+            <button type="button" data-bk-back class="bk-link mt-6">
+              ← Zurück
+            </button>
+          </div>
+
+          <!-- Schritt 3: Daten -->
+          <div data-step="3" class="bk-step hidden">
+            <div
+              data-bk-summary
+              class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[2px] border border-gold-500/25 bg-gold-500/[0.06] px-4 py-3 text-sm text-cream"
+            >
+            </div>
+
+            <form data-bk-form class="grid gap-4" novalidate>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label class="bk-label" for="bk-name">Name</label>
+                  <input
+                    id="bk-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    class="bk-input"
+                    required
+                  />
+                </div>
+                <div>
+                  <label class="bk-label" for="bk-phone">Telefon</label>
+                  <input
+                    id="bk-phone"
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    class="bk-input"
+                    required
+                  />
+                </div>
+              </div>
+              <div>
+                <label class="bk-label" for="bk-email">E-Mail</label>
+                <input
+                  id="bk-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  class="bk-input"
+                  required
+                />
+              </div>
+              <div>
+                <label class="bk-label" for="bk-note"
+                  >Anmerkung <span class="text-ink-500">(optional)</span></label
+                >
+                <input
+                  id="bk-note"
+                  name="note"
+                  type="text"
+                  class="bk-input"
+                  placeholder="z. B. Wunsch-Frisör oder Stil"
+                />
+              </div>
+
+              <div class="mt-2 flex items-center gap-4">
+                <button type="button" data-bk-back class="bk-link">
+                  ← Zurück
+                </button>
+                <button
+                  type="submit"
+                  data-bk-submit
+                  class="ml-auto inline-flex items-center justify-center gap-2 rounded-[2px] bg-gold-500 px-7 py-3.5 font-semibold text-ink-950 transition-all hover:bg-gold-400 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  Termin bestätigen
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Erfolg -->
+          <div data-step="done" class="bk-step hidden text-center">
+            <div
+              class="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-gold-500/50 bg-gold-500/10"
+            >
+              <svg
+                class="h-8 w-8 text-gold-400"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg
+              >
+            </div>
+            <h3
+              class="mt-5 font-display text-2xl font-semibold uppercase tracking-tight text-cream"
+            >
+              Termin bestätigt
+            </h3>
+            <p
+              data-bk-done-summary
+              class="mx-auto mt-3 max-w-sm text-ink-200"
+            >
+            </p>
+            <p class="mx-auto mt-2 max-w-sm text-sm text-ink-400">
+              Eine Bestätigung ist unterwegs zu deiner E-Mail. Bis bald im Salon!
+            </p>
+            <button type="button" data-bk-reset class="bk-link mt-6">
+              Weiteren Termin buchen
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -602,18 +809,16 @@ const reviews = [
         class="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:items-center"
       >
         <a
-          href={`tel:${tel}`}
+          href="#termin"
           class="inline-flex items-center justify-center gap-2 rounded-[2px] bg-gold-500 px-8 py-4 text-lg font-semibold text-ink-950 transition-all hover:bg-gold-400 active:scale-[0.98]"
         >
-          Anrufen · {telDisplay}
+          Termin buchen
         </a>
         <a
-          href={mapsRoute}
-          target="_blank"
-          rel="noopener"
+          href={`tel:${tel}`}
           class="inline-flex items-center justify-center gap-2 rounded-[2px] border border-ink-400/40 px-8 py-4 text-lg font-semibold text-cream transition-all hover:border-gold-400 hover:text-gold-300 active:scale-[0.98]"
         >
-          Route planen
+          Anrufen · {telDisplay}
         </a>
       </div>
     </div>
@@ -689,6 +894,238 @@ const reviews = [
       </div>
     </div>
   </footer>
+
+  <script>
+    import { animate, stagger, scroll } from 'motion';
+
+    const reduce = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
+    // Hero: sanfte Parallax-Tiefe beim Scrollen.
+    const heroSection = document.getElementById('top');
+    const heroImg = heroSection?.querySelector('img');
+    if (heroImg && heroSection && !reduce) {
+      scroll(
+        animate(heroImg, {
+          transform: ['scale(1.06) translateY(0px)', 'scale(1.16) translateY(48px)'],
+        }),
+        { target: heroSection, offset: ['start start', 'end start'] },
+      );
+    }
+
+    const root = document.getElementById('booking');
+    if (root) {
+      const state = { service: '', name: '', duration: 0, date: '', time: '' };
+      const steps = root.querySelectorAll<HTMLElement>('.bk-step');
+      const dots = root.querySelectorAll<HTMLElement>('[data-dot]');
+      const errEl = root.querySelector<HTMLElement>('[data-bk-error]');
+      const slotsEl = root.querySelector<HTMLElement>('[data-bk-slots]');
+      const dateInput = root.querySelector<HTMLInputElement>('#bk-date');
+      const summaryEl = root.querySelector<HTMLElement>('[data-bk-summary]');
+      const form = root.querySelector<HTMLFormElement>('[data-bk-form]');
+      const submitBtn = root.querySelector<HTMLButtonElement>('[data-bk-submit]');
+      const doneSummary = root.querySelector<HTMLElement>('[data-bk-done-summary]');
+
+      const fmtDate = (d: string) => {
+        const wd = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+        const dt = new Date(`${d}T12:00:00`);
+        const [y, m, day] = d.split('-');
+        return `${wd[dt.getDay()]}, ${day}.${m}.${y}`;
+      };
+
+      const showError = (msg: string) => {
+        if (!errEl) return;
+        errEl.textContent = msg;
+        errEl.classList.remove('hidden');
+      };
+      const clearError = () => errEl?.classList.add('hidden');
+
+      const setStep = (key: string) => {
+        steps.forEach((s) => s.classList.add('hidden'));
+        const el = root.querySelector<HTMLElement>(`[data-step="${key}"]`);
+        if (!el) return;
+        el.classList.remove('hidden');
+        dots.forEach((d) => {
+          const n = d.getAttribute('data-dot');
+          d.classList.toggle(
+            'bk-dot-active',
+            key !== 'done' && Number(n) <= Number(key),
+          );
+        });
+        if (!reduce) {
+          animate(
+            el,
+            { opacity: [0, 1], transform: ['translateY(10px)', 'translateY(0)'] },
+            { duration: 0.4, easing: [0.16, 1, 0.3, 1] },
+          );
+        }
+      };
+
+      // --- Schritt 1: Leistung ---
+      root.querySelectorAll<HTMLButtonElement>('.bk-service').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          root
+            .querySelectorAll('.bk-service')
+            .forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          state.service = btn.dataset.service || '';
+          state.name = btn.dataset.name || '';
+          state.duration = Number(btn.dataset.duration || 0);
+          state.time = '';
+          clearError();
+          setStep('2');
+          if (dateInput && dateInput.value) loadSlots();
+        });
+      });
+
+      // --- Datum-Grenzen ---
+      if (dateInput) {
+        const today = new Date();
+        const max = new Date();
+        max.setDate(max.getDate() + 60);
+        const iso = (d: Date) => d.toISOString().slice(0, 10);
+        dateInput.min = iso(today);
+        dateInput.max = iso(max);
+        dateInput.addEventListener('change', () => {
+          state.time = '';
+          loadSlots();
+        });
+      }
+
+      async function loadSlots() {
+        if (!slotsEl || !dateInput) return;
+        state.date = dateInput.value;
+        if (!state.date) return;
+        slotsEl.innerHTML =
+          '<p class="col-span-full text-sm text-ink-500">Lädt …</p>';
+        try {
+          const res = await fetch(
+            `/api/slots?date=${state.date}&service=${state.service}`,
+          );
+          const data = await res.json();
+          const slots: string[] = data.slots || [];
+          if (!slots.length) {
+            slotsEl.innerHTML =
+              '<p class="col-span-full text-sm text-ink-500">An diesem Tag keine freien Termine. Bitte anderen Tag wählen.</p>';
+            return;
+          }
+          slotsEl.innerHTML = slots
+            .map(
+              (t) =>
+                `<button type="button" class="bk-slot" data-slot="${t}">${t}</button>`,
+            )
+            .join('');
+          if (!reduce) {
+            animate(
+              slotsEl.querySelectorAll('.bk-slot'),
+              { opacity: [0, 1], transform: ['scale(0.92)', 'scale(1)'] },
+              { duration: 0.3, delay: stagger(0.02) },
+            );
+          }
+          slotsEl.querySelectorAll<HTMLButtonElement>('.bk-slot').forEach((s) => {
+            s.addEventListener('click', () => {
+              slotsEl
+                .querySelectorAll('.bk-slot')
+                .forEach((x) => x.setAttribute('aria-pressed', 'false'));
+              s.setAttribute('aria-pressed', 'true');
+              state.time = s.dataset.slot || '';
+              buildSummary();
+              setStep('3');
+            });
+          });
+        } catch {
+          slotsEl.innerHTML =
+            '<p class="col-span-full text-sm text-red-300">Konnte Termine nicht laden. Bitte erneut versuchen.</p>';
+        }
+      }
+
+      function buildSummary() {
+        if (!summaryEl) return;
+        summaryEl.innerHTML = `
+          <span class="font-semibold text-gold-300">${state.name}</span>
+          <span class="text-ink-500">·</span>
+          <span>${fmtDate(state.date)}</span>
+          <span class="text-ink-500">·</span>
+          <span>${state.time} Uhr</span>
+          <span class="text-ink-500">·</span>
+          <span>${state.duration} Min</span>`;
+      }
+
+      // --- Zurück / Reset ---
+      root.querySelectorAll('[data-bk-back]').forEach((b) =>
+        b.addEventListener('click', () => {
+          clearError();
+          const cur = root.querySelector('[data-step="3"]:not(.hidden)')
+            ? '2'
+            : '1';
+          setStep(cur);
+        }),
+      );
+      root.querySelector('[data-bk-reset]')?.addEventListener('click', () => {
+        state.service = state.time = state.date = '';
+        if (dateInput) dateInput.value = '';
+        if (slotsEl)
+          slotsEl.innerHTML =
+            '<p class="col-span-full text-sm text-ink-500">Bitte zuerst ein Datum wählen.</p>';
+        root
+          .querySelectorAll('.bk-service')
+          .forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        clearError();
+        setStep('1');
+      });
+
+      // --- Absenden ---
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearError();
+        const fd = new FormData(form);
+        const payload = {
+          service: state.service,
+          date: state.date,
+          time: state.time,
+          name: String(fd.get('name') || '').trim(),
+          phone: String(fd.get('phone') || '').trim(),
+          email: String(fd.get('email') || '').trim(),
+          note: String(fd.get('note') || '').trim(),
+        };
+        if (!payload.name || !payload.phone || !payload.email) {
+          showError('Bitte Name, Telefon und E-Mail ausfüllen.');
+          return;
+        }
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Wird gebucht …';
+        }
+        try {
+          const res = await fetch('/api/book', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            showError(data.error || 'Buchung fehlgeschlagen. Bitte erneut versuchen.');
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Termin bestätigen';
+            }
+            return;
+          }
+          if (doneSummary) {
+            doneSummary.textContent = `${state.name} am ${fmtDate(state.date)} um ${state.time} Uhr.`;
+          }
+          setStep('done');
+        } catch {
+          showError('Netzwerkfehler. Bitte erneut versuchen.');
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Termin bestätigen';
+          }
+        }
+      });
+    }
+  </script>
 </Layout>
 
 <style>

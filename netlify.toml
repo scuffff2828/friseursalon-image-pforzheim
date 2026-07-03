@@ -5,6 +5,21 @@
 [build.environment]
   NODE_VERSION = "22"
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Kurze, saubere API-Pfade -> Netlify Functions
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[dev]
+  command = "npm run dev"
+  targetPort = 4321
+  framework = "#custom"
+
 [[headers]]
   for = "/images/*"
   [headers.values]

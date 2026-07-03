@@ -1,0 +1,343 @@
+---
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Admin · Friseursalon Image</title>
+  </head>
+  <body class="min-h-[100dvh]">
+    <!-- LOGIN -->
+    <div
+      id="login"
+      class="flex min-h-[100dvh] items-center justify-center px-5"
+    >
+      <div
+        class="w-full max-w-sm rounded-[3px] border border-ink-700/70 bg-ink-900 p-8"
+      >
+        <div class="mb-6 flex items-baseline gap-2.5">
+          <span class="font-display text-2xl font-bold tracking-wide text-cream"
+            >IMAGE</span
+          >
+          <span
+            class="text-[11px] font-medium uppercase tracking-[0.28em] text-gold-400"
+            >Admin</span
+          >
+        </div>
+        <form id="login-form" class="grid gap-4" novalidate>
+          <div>
+            <label class="bk-label" for="u">Login</label>
+            <input id="u" name="user" type="text" class="bk-input" autocomplete="username" required />
+          </div>
+          <div>
+            <label class="bk-label" for="p">Passwort</label>
+            <input id="p" name="pass" type="password" class="bk-input" autocomplete="current-password" required />
+          </div>
+          <p
+            id="login-error"
+            class="hidden rounded-[2px] border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-300"
+          >
+          </p>
+          <button
+            type="submit"
+            class="mt-1 inline-flex items-center justify-center rounded-[2px] bg-gold-500 px-6 py-3 font-semibold text-ink-950 transition-all hover:bg-gold-400 active:scale-[0.98]"
+            >Anmelden</button
+          >
+        </form>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dash" class="hidden">
+      <header
+        class="sticky top-0 z-10 border-b border-ink-700/70 bg-ink-950/90 backdrop-blur"
+      >
+        <div
+          class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4"
+        >
+          <div class="flex items-baseline gap-2.5">
+            <span
+              class="font-display text-xl font-bold tracking-wide text-cream"
+              >IMAGE</span
+            >
+            <span
+              class="text-[11px] font-medium uppercase tracking-[0.28em] text-gold-400"
+              >Termine</span
+            >
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="refresh" class="bk-link px-2">Aktualisieren</button>
+            <button
+              id="logout"
+              class="rounded-[2px] border border-ink-600 px-3 py-1.5 text-sm text-ink-200 transition-colors hover:border-gold-500 hover:text-gold-300"
+              >Abmelden</button
+            >
+          </div>
+        </div>
+      </header>
+
+      <main class="mx-auto max-w-5xl px-5 py-8">
+        <!-- Kennzahlen -->
+        <div id="stats" class="mb-6 grid grid-cols-3 gap-3"></div>
+
+        <div class="mb-5 flex items-center justify-between gap-4">
+          <h1
+            class="font-display text-2xl font-semibold uppercase tracking-tight text-cream"
+          >
+            Kommende Termine
+          </h1>
+          <label class="flex items-center gap-2 text-sm text-ink-300">
+            <input id="show-cancelled" type="checkbox" class="accent-[#c79b3b]" />
+            Abgesagte zeigen
+          </label>
+        </div>
+
+        <div id="list" class="grid gap-6"></div>
+        <p id="empty" class="hidden py-16 text-center text-ink-500">
+          Noch keine Termine gebucht.
+        </p>
+      </main>
+    </div>
+
+    <script>
+      import { animate, stagger } from 'motion';
+
+      const TKEY = 'image_admin_token';
+      const reduce = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches;
+
+      const $ = <T extends HTMLElement>(s: string) =>
+        document.querySelector<T>(s)!;
+      const loginBox = $('#login');
+      const dash = $('#dash');
+      const loginForm = $<HTMLFormElement>('#login-form');
+      const loginError = $('#login-error');
+      const listEl = $('#list');
+      const emptyEl = $('#empty');
+      const statsEl = $('#stats');
+      const showCancelled = $<HTMLInputElement>('#show-cancelled');
+
+      let bookings: any[] = [];
+      let today = '';
+
+      const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+      const fmtDate = (d: string) => {
+        const dt = new Date(`${d}T12:00:00`);
+        const [y, m, day] = d.split('-');
+        return `${WD[dt.getDay()]}, ${day}.${m}.${y}`;
+      };
+      const esc = (s: string) =>
+        String(s ?? '').replace(
+          /[&<>"']/g,
+          (c) =>
+            ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' } as any)[c],
+        );
+
+      const token = () => sessionStorage.getItem(TKEY) || '';
+
+      function showDash() {
+        loginBox.classList.add('hidden');
+        dash.classList.remove('hidden');
+        load();
+      }
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginError.classList.add('hidden');
+        const fd = new FormData(loginForm);
+        try {
+          const res = await fetch('/api/admin-login', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ user: fd.get('user'), pass: fd.get('pass') }),
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            loginError.textContent = data.error || 'Login fehlgeschlagen.';
+            loginError.classList.remove('hidden');
+            return;
+          }
+          sessionStorage.setItem(TKEY, data.token);
+          showDash();
+        } catch {
+          loginError.textContent = 'Netzwerkfehler.';
+          loginError.classList.remove('hidden');
+        }
+      });
+
+      $('#logout').addEventListener('click', () => {
+        sessionStorage.removeItem(TKEY);
+        dash.classList.add('hidden');
+        loginBox.classList.remove('hidden');
+      });
+      $('#refresh').addEventListener('click', load);
+      showCancelled.addEventListener('change', render);
+
+      async function load() {
+        try {
+          const res = await fetch('/api/admin-list', {
+            headers: { authorization: `Bearer ${token()}` },
+          });
+          if (res.status === 401) {
+            sessionStorage.removeItem(TKEY);
+            dash.classList.add('hidden');
+            loginBox.classList.remove('hidden');
+            return;
+          }
+          const data = await res.json();
+          bookings = data.bookings || [];
+          today = data.today || '';
+          render();
+        } catch {
+          listEl.innerHTML =
+            '<p class="text-red-300">Konnte Termine nicht laden.</p>';
+        }
+      }
+
+      async function act(b: any, action: string) {
+        const res = await fetch('/api/admin-update', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            authorization: `Bearer ${token()}`,
+          },
+          body: JSON.stringify({ id: b.id, date: b.date, action }),
+        });
+        if (res.ok) load();
+      }
+
+      function statusBadge(s: string) {
+        if (s === 'confirmed')
+          return '<span class="rounded-full bg-gold-500/15 px-2.5 py-0.5 text-xs font-medium text-gold-300">Bestätigt</span>';
+        if (s === 'done')
+          return '<span class="rounded-full bg-ink-700 px-2.5 py-0.5 text-xs font-medium text-ink-300">Erledigt</span>';
+        return '<span class="rounded-full bg-red-500/15 px-2.5 py-0.5 text-xs font-medium text-red-300">Abgesagt</span>';
+      }
+
+      function render() {
+        const active = bookings.filter((b) =>
+          showCancelled.checked ? true : b.status !== 'cancelled',
+        );
+
+        // Kennzahlen
+        const todays = bookings.filter(
+          (b) => b.date === today && b.status === 'confirmed',
+        ).length;
+        const upcoming = bookings.filter(
+          (b) => b.status === 'confirmed',
+        ).length;
+        const cancelled = bookings.filter((b) => b.status === 'cancelled').length;
+        statsEl.innerHTML = [
+          { k: todays, v: 'Heute' },
+          { k: upcoming, v: 'Bestätigt gesamt' },
+          { k: cancelled, v: 'Abgesagt' },
+        ]
+          .map(
+            (s) =>
+              `<div class="rounded-[2px] border border-ink-700/70 bg-ink-900 px-4 py-4 text-center">
+                 <div class="font-display text-2xl font-semibold text-gold-400">${s.k}</div>
+                 <div class="mt-0.5 text-xs uppercase tracking-wider text-ink-400">${s.v}</div>
+               </div>`,
+          )
+          .join('');
+
+        if (!active.length) {
+          listEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+
+        // nach Datum gruppieren
+        const groups: Record<string, any[]> = {};
+        for (const b of active) (groups[b.date] ||= []).push(b);
+        const dates = Object.keys(groups).sort();
+
+        listEl.innerHTML = dates
+          .map((d) => {
+            const rows = groups[d]
+              .sort((a, b) => a.time.localeCompare(b.time))
+              .map((b) => {
+                const cancelledCls =
+                  b.status === 'cancelled' ? 'opacity-55' : '';
+                const actions =
+                  b.status === 'confirmed'
+                    ? `<button data-act="done" class="admin-btn">Erledigt</button>
+                       <button data-act="cancel" class="admin-btn admin-btn-danger">Absagen</button>`
+                    : `<button data-act="delete" class="admin-btn">Löschen</button>`;
+                return `<div class="admin-row flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-ink-700/60 px-4 py-4 ${cancelledCls}" data-id="${b.id}" data-date="${b.date}">
+                    <div class="w-16 shrink-0">
+                      <div class="font-display text-lg font-semibold text-cream">${esc(b.time)}</div>
+                      <div class="text-xs text-ink-400">${b.durationMin} Min</div>
+                    </div>
+                    <div class="min-w-[160px] flex-1">
+                      <div class="font-medium text-cream">${esc(b.name)} <span class="text-ink-500">·</span> <span class="text-ink-300">${esc(b.serviceName)}</span></div>
+                      <div class="mt-0.5 text-sm text-ink-400">
+                        <a href="tel:${esc(b.phone)}" class="hover:text-gold-300">${esc(b.phone)}</a>
+                        <span class="text-ink-600">·</span>
+                        <a href="mailto:${esc(b.email)}" class="hover:text-gold-300">${esc(b.email)}</a>
+                      </div>
+                      ${b.note ? `<div class="mt-1 text-sm text-ink-400">✎ ${esc(b.note)}</div>` : ''}
+                    </div>
+                    <div class="flex items-center gap-2">${statusBadge(b.status)}</div>
+                    <div class="flex items-center gap-2">${actions}</div>
+                  </div>`;
+              })
+              .join('');
+            return `<section class="overflow-hidden rounded-[3px] border border-ink-700/70 bg-ink-900">
+                <div class="bg-ink-950/50 px-4 py-2.5 font-display text-sm font-medium uppercase tracking-wider text-gold-400">${fmtDate(d)}</div>
+                ${rows}
+              </section>`;
+          })
+          .join('');
+
+        // Aktionen verdrahten
+        listEl.querySelectorAll<HTMLElement>('.admin-row').forEach((row) => {
+          const b = active.find(
+            (x) => x.id === row.dataset.id && x.date === row.dataset.date,
+          );
+          row.querySelectorAll<HTMLButtonElement>('[data-act]').forEach((btn) =>
+            btn.addEventListener('click', () => act(b, btn.dataset.act!)),
+          );
+        });
+
+        if (!reduce) {
+          animate(
+            listEl.querySelectorAll('section'),
+            { opacity: [0, 1], transform: ['translateY(8px)', 'translateY(0)'] },
+            { duration: 0.35, delay: stagger(0.05) },
+          );
+        }
+      }
+
+      // Auto-Login wenn Token vorhanden
+      if (token()) showDash();
+    </script>
+
+    <style>
+      .admin-btn {
+        border-radius: 2px;
+        border: 1px solid var(--color-ink-600);
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--color-ink-100);
+        transition: all 0.18s ease;
+      }
+      .admin-btn:hover {
+        border-color: var(--color-gold-500);
+        color: var(--color-gold-300);
+      }
+      .admin-btn-danger:hover {
+        border-color: rgb(248 113 113 / 0.6);
+        color: rgb(252 165 165);
+      }
+    </style>
+  </body>
+</html>
